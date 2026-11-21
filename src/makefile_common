@@ -1,7 +1,7 @@
 SHELL=/bin/sh
 
 CC = clang
-CFLAGS =  -g -Wall -I.
+CFLAGS = -g -Wall -Wextra -I.
 LDFLAGS =  -L. -lm
 
 # the .d files are dependency files

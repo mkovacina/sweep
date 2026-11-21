@@ -199,6 +199,7 @@ void write_world(FILE *fp)
 
 void write_world_stdout(FILE *fp)
 {
+	(void)fp;
 	int i,j;
 	sgrid_ptr grd;
 
