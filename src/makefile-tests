@@ -15,3 +15,7 @@ OBJECTS = $(SOURCES:.c=.o)
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) -o ../sweep-tests
     
 include $(SOURCES:.c=.d)
+
+.PHONY: analyze
+analyze: $(SOURCES)
+	$(run-analyzer)

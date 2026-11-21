@@ -11,3 +11,12 @@ LDFLAGS =  -L. -lm
 		| sed 's/\($*\)\.o[ :]*/\1.o $@ : /g' > $@; \
 		[ -s $@ ] || rm -f $@
 
+# Run the clang static analyzer over each file in $(SOURCES).
+# Set ANALYZER_OUTPUT=text to also print the path to each finding.
+ANALYZER_OUTPUT ?= plist
+define run-analyzer
+	@for f in $(SOURCES); do \
+		$(CC) --analyze -Xclang -analyzer-output=$(ANALYZER_OUTPUT) \
+			$(CFLAGS) $$f -o /dev/null || exit 1; \
+	done
+endef
