@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include <assert.h>
 
 #include "fsa.h"
@@ -42,6 +43,10 @@ void test_initialize_fsa_simple()
     assert( state0->number_transitions == 2 && "incorrect number of transitions");
     assert( strncmp(state0->description,"wander",6) == 0 && "incorrect state name");
     assert( strlen(state0->description)==6 && "incorrect state name length");
+
+    assert( state1->number_transitions == 2 && "incorrect number of transitions");
+    assert( strncmp(state1->description,"follow",6) == 0 && "incorrect state name");
+    assert( strlen(state1->description)==6 && "incorrect state name length");
     //transition_struct* transition_0_0 = state1->transition[0];
     //transition_struct* transition_0_1 = state1->transition[1];
 
