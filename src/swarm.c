@@ -181,7 +181,8 @@ int place_agents ( swarm_element_struct *first_agent,
   /* used by file initialization */
   FILE* fp;
   int x, test;
-  char *filename, c;
+  char *filename;
+  int c; /* int, not char, so it can hold EOF */
 
   //  printf("Placing agents\n");
   //  printf("Method used is %s\n", place_string);
