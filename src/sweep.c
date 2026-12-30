@@ -117,7 +117,7 @@ int main ( int argc, char *argv[] )
 	int done = 0;
 
 	/* primary "workhorse" loop for the SWEEP system */
-	for( int iter_count = 0; !done ; iter_count++ ) 
+	while( !done )
 	{
 		update_swarm( &theSwarm, priority_grid, all_support_grids );
 		update_all_grids();
@@ -199,6 +199,7 @@ void write_world(FILE *fp)
 
 void write_world_stdout(FILE *fp)
 {
+	(void)fp;
 	int i,j;
 	sgrid_ptr grd;
 

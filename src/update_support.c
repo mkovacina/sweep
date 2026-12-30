@@ -192,6 +192,7 @@ void restricted_toss_init(sgrid_ptr grid, int num_items, int item, int bkgrd,
 
 void no_update(sgrid_ptr ignore_grid)
 {
+   (void)ignore_grid;
    /* this function is a no-op */
 }
 

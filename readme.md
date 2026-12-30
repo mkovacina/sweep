@@ -68,6 +68,21 @@ Rebuilds the `life` experiment and runs it under `valgrind`
 (`--leak-check=full --track-origins=yes`), writing results to
 `valgrind.txt`.
 
+## Static analysis
+
+```sh
+make analyze              # analyzes the life experiment
+make analyze V=all_follow # or pick an experiment
+```
+
+Runs the clang static analyzer (`clang --analyze`) over the core
+sources, the chosen experiment's generated code and the unit tests,
+printing one warning per finding. Add `ANALYZER_OUTPUT=text` to also
+print the path the analyzer took to reach each finding.
+
+The code is compiled with `-Wall -Wextra`; warnings do not fail the
+build.
+
 ## Visualizing output
 
 Running an experiment can produce a `swarm_sim.dat` animation file.

@@ -24,6 +24,10 @@ run-sweep:
 run-life: 
 	./sweep exp/life.exp 1234
 
+# static analysis of the core code, an experiment (default: life) and the tests
+analyze:
+	$(MAKE) --directory=src analyze V=$(or $(V),life)
+
 run-tests:
 	./sweep-tests
 

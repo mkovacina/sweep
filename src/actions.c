@@ -90,6 +90,7 @@ void verify_grid_access()
 
 void deactivate(agent_struct *agent, int ignore)
   {
+  (void)ignore;
 
   agent->active = 0;
 
@@ -97,10 +98,13 @@ void deactivate(agent_struct *agent, int ignore)
 	
 void no_op(agent_struct *agent, int ignore)
   {
+  (void)agent;
+  (void)ignore;
   }
 
 void move_up(agent_struct *agent, int ignore)
   {
+  (void)ignore;
 #if 1
   CLRAGT(agent->y_pos, agent->x_pos);
   
@@ -127,6 +131,7 @@ void move_up(agent_struct *agent, int ignore)
 
 void move_down(agent_struct *agent, int ignore)
   {
+  (void)ignore;
 
 #if 1
   CLRAGT(agent->y_pos, agent->x_pos);
@@ -153,6 +158,7 @@ void move_down(agent_struct *agent, int ignore)
 
 void move_left(agent_struct *agent, int ignore)
   {
+  (void)ignore;
 #if 1
   CLRAGT(agent->y_pos, agent->x_pos);
 
@@ -177,6 +183,7 @@ void move_left(agent_struct *agent, int ignore)
 
 void move_right(agent_struct *agent, int ignore)
   {
+  (void)ignore;
 #if 1
   CLRAGT(agent->y_pos, agent->x_pos);
   agent->dir = 1;
@@ -201,6 +208,7 @@ void move_right(agent_struct *agent, int ignore)
 
 void move_wander(agent_struct *agent, int ignore)
   {
+  (void)ignore;
   int dir; /* randomly selected direction to move */
 
   dir = (int)(4 * ((double)rand()/(double)RAND_MAX));
@@ -222,6 +230,7 @@ void move_wander(agent_struct *agent, int ignore)
 
 void pick_any(agent_struct *agent, int ignore)
   {
+  (void)ignore;
     int arb_angle;
 
     float arb_rad;
@@ -254,6 +263,7 @@ void pick_any(agent_struct *agent, int ignore)
 
 void move_any(agent_struct *agent, int ignore)
   {
+  (void)ignore;
     int dir_store;
 
 #if 0
@@ -307,6 +317,7 @@ void move_any(agent_struct *agent, int ignore)
 #if 1
 void turn_right(agent_struct *agent, int ignore)
   {
+  (void)ignore;
     
   agent->dir = (agent->dir + 1) % 4;
 
@@ -320,6 +331,7 @@ void turn_right(agent_struct *agent, int ignore)
 
 void turn_left(agent_struct *agent, int ignore)
   {
+  (void)ignore;
     
   agent->dir = (agent->dir - 1) % 4;
 
@@ -337,6 +349,7 @@ void turn_left(agent_struct *agent, int ignore)
 
 void move_forward(agent_struct *agent, int ignore)
   {
+  (void)ignore;
     
   switch (agent->dir){
          case 0: move_up(agent,0); break; 
@@ -355,6 +368,7 @@ void move_forward(agent_struct *agent, int ignore)
 
 void move_backward(agent_struct *agent, int ignore)
   {
+  (void)ignore;
     
   switch (agent->dir){
          case 0: move_down(agent,0); break; 
@@ -513,6 +527,7 @@ void message1(agent_struct *agent, int ignore)
      /* prints message giving distance from a beacon to another beacon */
      
   {
+  (void)ignore;
     int Xloc, Yloc, test_val;
     float dist, dist1, dist2;
 
@@ -542,6 +557,7 @@ void message2(agent_struct *agent, int ignore)
      /* prints message giving distance from a beacon to the edge */
      
   {
+  (void)ignore;
     float dist, dist1, dist2;
 
     dist1 = agent->field[18];
@@ -817,6 +833,7 @@ void place(agent_struct *agent, int action_index)
 void safe_wander(agent_struct *agent, int action_index)
 /*  "safe" wandering, will not allow multiple agents to occupy same location */
   {
+  (void)action_index;
   int dir, count, test_val; /* randomly selected direction */
   int Xloc, Yloc, rows, cols; /*, state, action_grid; 
 

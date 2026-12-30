@@ -231,6 +231,7 @@ int main()
 
 	printf("void probe_swarm(int *done, swarm_element_struct *swarm)\n");
 	printf("{\n");
+	printf("    (void)swarm; /* only used by some experiments */\n");
 	printf("    int terminate = 0;\n");
 	printf("    static int initial_call = 1;\n");
 	printf("    static int iter_count = 0;\n");
